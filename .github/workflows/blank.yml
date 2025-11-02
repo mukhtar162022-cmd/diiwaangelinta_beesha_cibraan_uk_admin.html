@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diiwaangelinta Beesha Cibraan United Kingdom — Registration</title>
+  <style>
+    :root { --radius: 12px; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      margin: 0; background: #f7f7fb; color: #111; line-height: 1.5;
+    }
+    header { background: #fff; border-bottom: 1px solid #e8e8ef; padding: 20px; position: sticky; top: 0; z-index: 10; }
+    h1 { margin: 0; font-size: 1.4rem; }
+    main { max-width: 960px; margin: 24px auto; padding: 0 16px 40px; }
+    .card { background: #fff; border: 1px solid #ececf3; border-radius: var(--radius); padding: 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-1 { grid-template-columns: 1fr; }
+    label { display: inline-block; font-weight: 600; margin-bottom: 6px; }
+    input, button { font-size: 16px; }
+    input { width: 100%; padding: 12px 14px; border: 1px solid #d9d9e3; border-radius: 10px; }
+    input:focus { outline: none; border-color: #8a8af0; box-shadow: 0 0 0 3px rgba(138,138,240,0.15); }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+    .muted { color:#555; font-size:0.95rem; }
+    button { appearance:none; border:0; padding:12px 16px; border-radius:10px; cursor:pointer; font-weight:600; }
+    .btn-primary { background:#111; color:#fff; }
+    .btn-secondary { background:#efeff6; }
+    .btn-danger { background:#ffe8e8; color:#b00020; }
+    .admin-banner { background:#111; color:#fff; padding:8px 12px; border-radius:8px; display:inline-block; margin-top:8px; }
+    .small { font-size:0.9rem; }
+    .center { text-align:center; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; border:1px solid #ececf3; border-radius:var(--radius); overflow:hidden; background:#fff; }
+    th, td { text-align:left; padding:12px 10px; border-bottom:1px solid #f0f0f5; word-break:break-word; }
+    thead { background:#f4f4f9; }
+    @media (max-width:720px){ .grid{grid-template-columns:1fr;} .actions{flex-direction:column;} button{width:100%;} }
+    .modal { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.45); z-index:9999; }
+    .modal.open { display:flex; }
+    .modal-card { background:#fff; padding:20px; border-radius:12px; width:360px; max-width:94%; box-shadow:0 10px 30px rgba(0,0,0,0.2); }
+    .modal h3 { margin-top:0; }
+    .note { font-size:0.9rem; color:#555; margin-top:8px; }
+    .public-note { margin-top:12px; padding:12px; border-radius:10px; background:#fff; border:1px solid #f0f0f5; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Diiwaangelinta Beesha Cibraan United Kingdom</h1>
+    <p class="muted">Buuxi foomkan: Magaca oo buuxa, Telefoonka, iyo Email. | Fill this form to register.</p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="form_title">
+      <h2 id="form_title">Foomka Diiwaangelinta / Registration Form</h2>
+      <form id="regForm" novalidate>
+        <div class="grid">
+          <div class="field">
+            <label for="fullname">Magaca oo buuxa / Full Name</label>
+            <input id="fullname" name="fullname" type="text" required minlength="2" />
+          </div>
+          <div class="field">
+            <label for="telephone">Telefoon / Telephone</label>
+            <input id="telephone" name="telephone" type="tel" required pattern="^[0-9+()\\-\\s]{7,}$" />
+          </div>
+        </div>
+        <div class="grid grid-1" style="margin-top:16px">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary">Register</button>
+          <button type="button" class="btn-secondary" id="adminLoginBtn">Admin Login</button>
+          <button type="button" class="btn-secondary" id="printBtn">Print</button>
+        </div>
+        <p class="note">This page works without a server. Submissions are saved locally in the user's browser.</p>
+      </form>
+    </section>
+
+    <section style="margin-top:20px">
+      <div class="card">
+        <h2>Liiska Diiwaangelinta / Registration List</h2>
+        <div id="adminOnlyArea" class="public-note">
+          <p><strong>Only admin can view registrations.</strong></p>
+        </div>
+
+        <div id="adminPanel" style="display:none; margin-top:12px;">
+          <div style="display:flex; gap:8px; margin-bottom:10px;">
+            <div class="admin-banner">Admin Mode</div>
+            <div style="margin-left:auto; display:flex; gap:8px;">
+              <button id="exportBtn" class="btn-secondary">Export CSV</button>
+              <button id="resetBtn" class="btn-danger">Reset Data</button>
+              <button id="logoutBtn" class="btn-secondary">Log out</button>
+            </div>
+          </div>
+
+          <table id="regTable">
+            <thead>
+              <tr><th>#</th><th>Full Name</th><th>Telephone</th><th>Email</th><th>Submitted At</th></tr>
+            </thead>
+            <tbody id="regBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="adminModal" class="modal">
+    <div class="modal-card">
+      <h3>Administrator Login</h3>
+      <form id="adminForm">
+        <label for="adminUser">Username</label>
+        <input id="adminUser" type="text" value="admin" required />
+        <label for="adminPass">Password</label>
+        <input id="adminPass" type="password" required />
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button type="submit" class="btn-primary">Sign in</button>
+          <button type="button" id="cancelLogin" class="btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const ADMIN_USERNAME = "admin";
+      const ADMIN_PASSWORD = "Cibraan#UK2025!"; // change password
+      const KEY = "cibraan_registrations_v1";
+      const form = document.getElementById('regForm');
+      const tbody = document.getElementById('regBody');
+      const exportBtn = document.getElementById('exportBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const printBtn = document.getElementById('printBtn');
+      const adminLoginBtn = document.getElementById('adminLoginBtn');
+      const adminModal = document.getElementById('adminModal');
+      const adminForm = document.getElementById('adminForm');
+      const adminPanel = document.getElementById('adminPanel');
+      const adminOnlyArea = document.getElementById('adminOnlyArea');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const cancelLogin = document.getElementById('cancelLogin');
+
+      function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ return []; } }
+      function save(rows) { localStorage.setItem(KEY, JSON.stringify(rows)); }
+      function nowISO() {
+        const d = new Date(); const pad = (n)=>String(n).padStart(2,'0');
+        return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes());
+      }
+      function render() {
+        const rows = load();
+        tbody.innerHTML = "";
+        rows.forEach((r,i) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = "<td>"+(i+1)+"</td><td>"+r.fullname+"</td><td>"+r.telephone+"</td><td>"+r.email+"</td><td>"+r.submitted_at+"</td>";
+          tbody.appendChild(tr);
+        });
+      }
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const data = { fullname: form.fullname.value.trim(), telephone: form.telephone.value.trim(), email: form.email.value.trim(), submitted_at: nowISO() };
+        const rows = load(); rows.push(data); save(rows);
+        if (isAdmin()) render();
+        form.reset(); alert("Registration saved.");
+      });
+
+      exportBtn.onclick = ()=>{ const rows = load(); if (!rows.length) return alert("No data.");
+        const csv = "Full Name,Telephone,Email,Submitted At\\n" + rows.map(r=>[r.fullname,r.telephone,r.email,r.submitted_at].join(",")).join("\\n");
+        const blob = new Blob([csv], {type:"text/csv"}); const url = URL.createObjectURL(blob);
+        const a = document.createElement("a"); a.href=url; a.download="registrations.csv"; a.click(); URL.revokeObjectURL(url);
+      };
+
+      resetBtn.onclick = ()=>{ if(confirm("Delete all data?")){ localStorage.removeItem(KEY); render(); } };
+      printBtn.onclick = ()=>window.print();
+
+      adminLoginBtn.onclick = ()=>{ adminModal.classList.add("open"); };
+      cancelLogin.onclick = ()=>{ adminModal.classList.remove("open"); };
+      adminForm.onsubmit = (e)=>{ e.preventDefault();
+        const u=document.getElementById('adminUser').value.trim(),p=document.getElementById('adminPass').value;
+        if(u===ADMIN_USERNAME && p===ADMIN_PASSWORD){ sessionStorage.setItem("cibraan_is_admin","1"); adminModal.classList.remove("open"); updateUI(); alert("Welcome Admin."); }
+        else alert("Invalid credentials.");
+      };
+      logoutBtn.onclick = ()=>{ sessionStorage.removeItem("cibraan_is_admin"); updateUI(); };
+      function isAdmin(){ return sessionStorage.getItem("cibraan_is_admin")==="1"; }
+      function updateUI(){ if(isAdmin()){ adminPanel.style.display="block"; adminOnlyArea.style.display="none"; render(); } else { adminPanel.style.display="none"; adminOnlyArea.style.display="block"; } }
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
